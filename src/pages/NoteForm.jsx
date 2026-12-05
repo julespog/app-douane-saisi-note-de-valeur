@@ -655,12 +655,14 @@ const NoteForm = () => {
   }, [infos.poidsBrut, infos.poidsNet, valeurs.vFacture, infos.modePoids]);
 
   // Calcul automatique du total des colis
+  // (sauf en mode NBRE COLIS (NORMAL), où le total est saisi par l'utilisateur)
   useEffect(() => {
+    if (infos.modeColis === 'normal') return;
     const totalColis = articles.reduce((sum, art) => sum + parseInt(art.colis || '0', 10), 0);
     if (infos.nombreNatureColis !== totalColis.toString()) {
       setInfos(prev => ({ ...prev, nombreNatureColis: totalColis.toString() }));
     }
-  }, [articles]);
+  }, [articles, infos.modeColis]);
 
   const resetForm = () => {
     setCustomAlert({
@@ -1038,16 +1040,56 @@ const NoteForm = () => {
                   <select 
                     style={{ background: 'none', border: 'none', padding: 0, margin: 0, fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.5px', cursor: articles.length > 0 ? 'not-allowed' : 'pointer', outline: 'none' }}
                     name="autoColis"
-                    value={infos.autoColis !== false ? 'auto' : 'manuel'}
-                    onChange={(e) => setInfos(prev => ({...prev, autoColis: e.target.value === 'auto'}))}
+                    value={infos.modeColis === 'normal' ? 'normal' : (infos.autoColis !== false ? 'auto' : 'manuel')}
+                    onChange={(e) => {
+                      const mode = e.target.value;
+                      // Le mode NORMAL se comporte comme SAISIE pour les articles (autoColis: false) ;
+                      // seul le total devient saisissable. modeColis n'existe que pour ce mode.
+                      setInfos(prev => {
+                        const next = { ...prev, autoColis: mode === 'auto' };
+                        if (mode === 'normal') next.modeColis = 'normal';
+                        else delete next.modeColis;
+                        return next;
+                      });
+                    }}
                     disabled={articles.length > 0}
                     title={articles.length > 0 ? "Le mode ne peut pas être changé après avoir ajouté des articles." : "Choisissez comment les colis sont gérés"}
                   >
                     <option value="auto">NBRE COLIS (AUTO)</option>
                     <option value="manuel">NBRE COLIS (SAISIE)</option>
+                    <option value="normal">NBRE COLIS (NORMAL)</option>
                   </select>
                 </div>
-                <input style={{...inputStyle, backgroundColor: 'var(--bg-primary)', color: 'var(--text-muted)', cursor: 'not-allowed'}} name="nombreNatureColis" value={infos.nombreNatureColis} readOnly title="Calculé automatiquement depuis le tableau"/>
+                {infos.modeColis === 'normal' ? (() => {
+                  const totalDeclare = parseInt(infos.nombreNatureColis || '0', 10) || 0;
+                  const totalArticles = articles.reduce((sum, art) => sum + (parseInt(art.colis || '0', 10) || 0), 0);
+                  const ecart = totalDeclare - totalArticles;
+                  const ok = ecart === 0;
+                  return (
+                    <>
+                      <input
+                        style={inputStyle}
+                        name="nombreNatureColis"
+                        value={infos.nombreNatureColis}
+                        onChange={(e) => setInfos(prev => ({ ...prev, nombreNatureColis: e.target.value.replace(/[^0-9]/g, '') }))}
+                        inputMode="numeric"
+                        placeholder="Total des colis"
+                        title="Saisissez le nombre total de colis, puis répartissez-les sur les articles"
+                      />
+                      {(totalDeclare > 0 || articles.length > 0) && (
+                        <div style={{ marginTop: '0.3rem', fontSize: '0.75rem', fontWeight: 600, color: ok ? 'var(--success, #16a34a)' : 'var(--warning, #d97706)' }}>
+                          {ok
+                            ? `✓ ${totalArticles} / ${totalDeclare} colis répartis`
+                            : ecart > 0
+                              ? `⚠ ${totalArticles} / ${totalDeclare} colis — il en manque ${ecart}`
+                              : `⚠ ${totalArticles} / ${totalDeclare} colis — ${-ecart} de trop`}
+                        </div>
+                      )}
+                    </>
+                  );
+                })() : (
+                  <input style={{...inputStyle, backgroundColor: 'var(--bg-primary)', color: 'var(--text-muted)', cursor: 'not-allowed'}} name="nombreNatureColis" value={infos.nombreNatureColis} readOnly title="Calculé automatiquement depuis le tableau"/>
+                )}
               </div>
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.25rem' }}>
