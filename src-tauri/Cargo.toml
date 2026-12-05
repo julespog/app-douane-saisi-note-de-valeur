@@ -1,6 +1,6 @@
 [package]
 name = "gnamatech"
-version = "1.0.1"
+version = "1.0.2"
 description = "Gnamatech - Generation des notes de detail -zone CEMAC"
 authors = ["you"]
 license = ""
