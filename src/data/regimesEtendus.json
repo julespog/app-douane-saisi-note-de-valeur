@@ -108,6 +108,10 @@
   "libelle": "Mise à la consommation suite à entrepôt"
  },
  {
+  "code": "4074",
+  "libelle": "Mise à la consommation suite à entrepôt privé"
+ },
+ {
   "code": "5000",
   "libelle": "Admission temporaire pour transformation"
  },
