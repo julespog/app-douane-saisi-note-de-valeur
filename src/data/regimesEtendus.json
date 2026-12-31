@@ -176,6 +176,10 @@
   "libelle": "Mise en entrepôt suite ATN pour transformation"
  },
  {
+  "code": "7400",
+  "libelle": "Mise en entrepôt privé"
+ },
+ {
   "code": "8000",
   "libelle": "Transit national à l'import"
  },
