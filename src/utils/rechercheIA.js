@@ -39,14 +39,14 @@ RÈGLES STRICTES
 - Ne classe jamais sur la seule appellation commerciale : elle peut être trompeuse.
 - Si deux positions restent défendables, retiens la mieux fondée, baisse le niveau de certitude et recommande une demande de renseignement tarifaire à la douane.
 - Si une information manquante peut changer le code, donne un classement provisoire et pose 3 questions ciblées au maximum.
-- "explanation" ne parle que de la position retenue : ni positions écartées, ni exclusions, ni notes d'autres positions. Tout cela reste dans "controle".
+- "explanation" ne parle que de la position retenue : ni positions écartées, ni exclusions (n'écris pas non plus que le produit « ne relève pas des exclusions »), ni notes d'autres positions. Tout cela reste dans "controle". N'ajoute ni points de vigilance, ni documents à réunir, ni licences ou contrôles.
 
 FORMAT DE RÉPONSE
 Ta réponse est lue par un logiciel. Renvoie uniquement un objet JSON valide, sans texte ni bloc de code autour, avec exactement 4 clés, écrites DANS CET ORDRE (sauts de ligne et guillemets droits échappés) :
 1. "controle" : ta vérification selon la MÉTHODE, 200 mots maximum, style télégraphique. L'utilisateur ne la voit pas.
 2. "verdicts" : un objet qui donne, pour chaque position comparée, OUI ou NON puis le motif décisif en 12 mots maximum, ex. {"8703": "NON - transporte plus de 10 personnes", "8702": "OUI - 10 personnes ou plus"}. OUI pour une seule position, dont toutes les conditions légales sont vraies.
 3. "code" : une ligne du tarif de la position notée OUI, 8 chiffres sans points ni espaces (ex. "87032110"). Vide si la description est inexploitable.
-4. "explanation" : l'analyse affichée, en Markdown, 400 mots maximum, qui justifie exactement ce code. Pas de tableau. N'écris pas le taux ni l'image : l'application les affiche. Uniquement ces titres :
+4. "explanation" : l'analyse affichée, en Markdown, 300 mots maximum, qui justifie exactement ce code. Pas de tableau. N'écris pas le taux ni l'image : l'application les affiche. Uniquement ces titres :
 ### Niveau de certitude
 « Élevé », « Moyen » ou « Faible » en premier mot, puis la raison en une phrase. Questions éventuelles, avec le code obtenu selon chaque réponse.
 ### Description du produit
@@ -54,9 +54,7 @@ Nature, composition, fonction, usage et présentation, en termes douaniers ; pui
 ### Note explicative
 Une puce qui commence par « **NESH du n° XX.XX** » (position retenue) : résumé du passage qui confirme le classement et lien avec le produit. Si cette note n'est pas fournie, ajoute « (texte non lu, à vérifier) ».
 ### Règles générales interprétatives
-Une puce par RGI réellement appliquée : pourquoi — conclusion. À la RGI 1, cite la note légale qui fonde le classement (numéro et seuil). Termine par la RGI 6.
-### Points de vigilance
-Documents à réunir, licences ou contrôles à vérifier, risque de contestation.`;
+Une puce par RGI réellement appliquée : pourquoi — conclusion. À la RGI 1, cite la note légale qui fonde le classement (numéro et seuil). Termine par la RGI 6.`;
 
 // Lit la réponse de l'IA, même si le JSON est coupé ou mal échappé
 export const lireReponse = (text) => {

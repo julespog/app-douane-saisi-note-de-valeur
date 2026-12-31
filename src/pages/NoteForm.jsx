@@ -180,8 +180,8 @@ const NoteForm = () => {
     const headingRe = /^[ \t]*#{1,6}[ \t]*(?:\d+[.)][ \t]*)?\**[ \t]*([^\n#*][^\n]*?)\**[ \t]*$/gm;
     const isDescription = (t) => /^description/i.test(t);
     const isRegles = (t) => /^r[èeé]gles?\s+(?:g[ée]n[ée]rales\s+)?(?:de\s+classification|de\s+classement|interpr[ée]tatives)|^justification/i.test(t);
-    // Jamais affichées : positions écartées, exclusions, et l'image (déjà affichée par l'application)
-    const isMasquee = (t) => /[ée]cart[ée]e|exclusion|^image/i.test(t);
+    // Jamais affichées : positions écartées, exclusions, points de vigilance, et l'image (déjà affichée par l'application)
+    const isMasquee = (t) => /[ée]cart[ée]e|exclusion|vigilance|^image/i.test(t);
     const matches = [...text.matchAll(headingRe)];
     if (matches.length === 0) return { description: text.trim(), regles: '', sections: [] };
 
@@ -1402,7 +1402,7 @@ const NoteForm = () => {
                   </div>
                 )}
 
-                {/* Autres sections de l'analyse (certitude, note explicative, vigilance…) */}
+                {/* Autres sections de l'analyse (certitude, note explicative…) */}
                 {(aiResult.sections || []).map((s, i) => (
                   <div key={i} style={{ width: '100%', marginTop: '1rem', padding: '0.9rem 1rem', backgroundColor: 'var(--bg-tertiary)', borderLeft: `3px solid ${aiSectionAccent(s.title, s.body)}`, borderRadius: '8px' }}>
                     <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 600, letterSpacing: '0.5px', marginBottom: '0.5rem' }}>{s.title}</div>
@@ -1627,7 +1627,7 @@ const NoteForm = () => {
                     </div>
                   )}
 
-                  {/* Autres sections : note explicative, certitude, vigilance, recommandation… */}
+                  {/* Autres sections : note explicative, certitude… */}
                   {(aiResult.sections || []).map((s, i) => (
                     <div key={i} style={{ marginBottom: '20px' }}>
                       <div style={{ fontSize: '13px', fontWeight: 700, textTransform: 'uppercase', color: '#0f172a', borderBottom: '1px solid #cbd5e1', paddingBottom: '6px', marginBottom: '10px', letterSpacing: '0.5px', breakAfter: 'avoid' }}>
