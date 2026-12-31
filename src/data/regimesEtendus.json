@@ -72,6 +72,10 @@
   "libelle": "Réexportation suite mise en entrepôt"
  },
  {
+  "code": "3074",
+  "libelle": "Réexportation suite mise en entrepôt privé"
+ },
+ {
   "code": "4000",
   "libelle": "Mise à la consommation directe"
  },
@@ -210,5 +214,9 @@
  {
   "code": "9573",
   "libelle": "Avitaillement suite mise en entrepôt"
+ },
+ {
+  "code": "9574",
+  "libelle": "Avitaillement suite mise en entrepôt privé"
  }
 ]
