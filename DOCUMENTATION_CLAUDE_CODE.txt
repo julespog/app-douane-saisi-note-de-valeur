@@ -13,7 +13,7 @@ A. Depot GitHub (Code Source)
 B. Serveur VPS de Production (Heberge chez ST Digital)
    - Adresse IP : 102.208.104.198
    - Utilisateur SSH : root
-   - Mot de passe SSH : ba03LXi%pNZ5
+   - Mot de passe SSH : (retire : ne jamais ecrire de mot de passe dans ce depot public)
    - Port SSH : 22
    - Repertoire web racine : /var/www/html/
    - Repertoire des installateurs applicatifs : /var/www/html/downloads/

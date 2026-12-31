@@ -18,7 +18,7 @@ Gnamatech is a customs pricing, tariff classification (via Gemini & Groq AI), an
 ## Deployment
 - Web Server: Ubuntu VPS at `102.208.104.198` (ST Digital), web root `/var/www/html/`
   Deploy command:
-  `npm run build && scp dist/index.html dist/manifest_docs.json dist/manifest.webmanifest dist/registerSW.js dist/sw.js root@102.208.104.198:/var/www/html/ && scp -r dist/assets root@102.208.104.198:/var/www/html/`
+  `npm run build && scp -r dist/assets dist/nesh root@102.208.104.198:/var/www/html/ && scp dist/workbox-*.js dist/manifest_docs.json dist/manifest.webmanifest dist/registerSW.js root@102.208.104.198:/var/www/html/ && scp dist/sw.js dist/index.html root@102.208.104.198:/var/www/html/`
 - Windows App: Automatically built via GitHub Actions (`.github/workflows/build-windows.yml`) upon push or workflow_dispatch. Outputs installer to `/var/www/html/downloads/Gnamatech_Setup.exe`.
 
 ## Key Architecture & Constraints

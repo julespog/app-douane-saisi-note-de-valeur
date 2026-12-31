@@ -36,6 +36,7 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,mjs,css,html,ico,png,svg,json,woff,woff2}'],
+        globIgnores: ['**/node_modules/**/*', 'nesh/**'], // notes explicatives : chargées à la demande par la recherche IA
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/pdfjs\//, /\.pdf$/i, /^\/api\//, /^\/downloads\//],
         maximumFileSizeToCacheInBytes: 5000000,
